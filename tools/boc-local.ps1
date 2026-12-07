@@ -45,8 +45,10 @@ function Start-Postgres {
     $cmd = Join-Path $Pg "start-postgres.cmd"
     if (-not (Test-Path $cmd)) { throw "PostgreSQL not found at $Pg" }
     Write-Host "Starting PostgreSQL..."
-    # Start-Process keeps the server alive after this window closes.
-    Start-Process -FilePath $cmd -WindowStyle Hidden -Wait
+    # Start-Process keeps the server alive after this window closes. Wait only for the script itself:
+    # -Wait would also wait for the postgres server it leaves running, i.e. forever.
+    $p = Start-Process -FilePath $cmd -WindowStyle Hidden -PassThru
+    [void]$p.WaitForExit(60000)
     if (-not (Wait-Port 5432 30)) { throw "PostgreSQL did not start. See $Pg\postgres.log" }
 }
 
