@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+/* BOC VR Training — design tokens.
+   Warm off-white canvas, charcoal type, restrained gold accent; performance colours used sparingly. */
+@theme inline {
+  --font-sans: var(--font-geist-sans), var(--font-sinhala), var(--font-tamil), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --color-canvas: #f6f4ef;
+  --color-surface: #ffffff;
+  --color-subtle: #faf8f4;
+  --color-line: #e9e4da;
+  --color-line-strong: #d8d0c0;
+  --color-ink: #1c1b19;
+  --color-ink-2: #46433d;
+  --color-muted: #7b766c;
+  --color-faint: #a39e93;
+
+  --color-gold: #a6822e;
+  --color-gold-strong: #87681f;
+  --color-gold-soft: #f3ebd8;
+  --color-gold-line: #e2d3ae;
+
+  --color-sidebar: #181715;
+  --color-sidebar-2: #23211d;
+  --color-sidebar-line: #302d27;
+  --color-sidebar-text: #c9c3b6;
+
+  --color-good: #2e7a4e;
+  --color-good-soft: #e7f2ea;
+  --color-warn: #a26d14;
+  --color-warn-soft: #f7eedb;
+  --color-alert: #bb5a1e;
+  --color-alert-soft: #f9e8dc;
+  --color-bad: #b2362e;
+  --color-bad-soft: #f8e4e1;
+  --color-info: #3d5f8a;
+  --color-info-soft: #e7edf5;
+
+  --shadow-card: 0 1px 2px rgba(28, 27, 25, 0.04), 0 1px 1px rgba(28, 27, 25, 0.02);
+  --shadow-pop: 0 8px 24px -8px rgba(28, 27, 25, 0.18), 0 2px 6px rgba(28, 27, 25, 0.06);
+}
+
+html {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* Thin, quiet scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #d8d0c0 transparent;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.pulse-dot {
+  animation: pulse-dot 1.6s ease-in-out infinite;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(2px); }
+  to { opacity: 1; transform: none; }
+}
+.fade-in {
+  animation: fade-in 220ms ease-out both;
+}
+
+@media print {
+  html, body { background: #fff !important; }
+  .no-print { display: none !important; }
+  .print-break { break-before: page; }
+  .avoid-break { break-inside: avoid; }
+  @page { size: A4; margin: 14mm 14mm 16mm; }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "boc_backend",
+  "version": "1.0.0",
+  "description": "BOC VR training backend: realtime voice relay + training/assessment API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "db:migrate": "prisma migrate deploy",
+    "db:generate": "prisma generate",
+    "db:studio": "prisma studio",
+    "test:training": "node tools/test-training.js",
+    "bench:voice": "node tools/bench-realtime.js",
+    "build": "prisma generate",
+    "start:hosted": "prisma migrate deploy && node server.js",
+    "admin:create": "node tools/create-admin.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@prisma/adapter-better-sqlite3": "^7.10.1",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "multer": "^2.5.0",
+    "openai": "^7.69.0",
+    "prisma": "^7.10.1",
+    "ws": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "backendUrl": "https://your-backend.onrender.com",
+  "deviceToken": "same value as VR_DEVICE_TOKEN on the backend (32+ characters)",
+  "deviceId": "quest-1"
+}

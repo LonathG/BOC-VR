@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c22f368e726eec1408f34e48f4802c3a, type: 3}
+  m_Name: Male_Adult_10_facial
+  m_EditorClassIdentifier: Assembly-CSharp::BOC.Avatar.CustomerProfile
+  id: male_adult_clerk
+  displayName: Kasun (accounts clerk, 35)
+  gender: 0
+  ageGroup: 1
+  avatarPrefab: {fileID: 919132149155446097, guid: 8e1443681a759db4d8765d88a770d05a, type: 3}
+  voice: cedar
+  expressiveness: 1
+  gestureFrequency: 1
+  headMotion: 1
+  eyeContactShare: 0.85
+  blinkRate: 1
+  emotionBlendTime: 1.2

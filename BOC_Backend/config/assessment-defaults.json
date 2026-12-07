@@ -1,0 +1,83 @@
+{
+  "rubric": {
+    "version": "2026-12-provisional-1",
+    "status": "provisional",
+    "note": "Initial rubric for development. Pending review and approval by BOC Learning & Development and Compliance.",
+    "criteria": [
+      {
+        "key": "opening_professionalism",
+        "label": "Opening and professionalism",
+        "weight": 8,
+        "description": "Greets the customer promptly and courteously, introduces themselves or offers help, uses a professional tone and appropriate language throughout."
+      },
+      {
+        "key": "verification_security",
+        "label": "Customer verification and security",
+        "weight": 12,
+        "description": "Verifies the customer's identity using an appropriate method (e.g. NIC, card) before discussing or acting on account details. Never asks for PIN, OTP, passwords or the full card number."
+      },
+      {
+        "key": "active_listening",
+        "label": "Active listening and needs assessment",
+        "weight": 10,
+        "description": "Lets the customer explain, asks relevant questions to collect the facts, paraphrases or confirms understanding, does not interrupt unnecessarily."
+      },
+      {
+        "key": "banking_knowledge",
+        "label": "Banking knowledge and accuracy",
+        "weight": 15,
+        "description": "Information and steps given are accurate and consistent with the scenario's documented procedure. No incorrect statements about processes, timelines or products."
+      },
+      {
+        "key": "communication_clarity",
+        "label": "Communication clarity",
+        "weight": 10,
+        "description": "Explains clearly in simple terms, structured explanation of what happens next, avoids jargon or vague statements."
+      },
+      {
+        "key": "empathy",
+        "label": "Empathy and emotional intelligence",
+        "weight": 10,
+        "description": "Acknowledges the customer's feelings and inconvenience, apologises where appropriate, adapts tone to the customer's emotional state."
+      },
+      {
+        "key": "objection_handling",
+        "label": "Objection and complaint handling",
+        "weight": 10,
+        "description": "Handles complaints, pushback and urgency calmly, takes ownership, follows the complaint process, offers realistic options."
+      },
+      {
+        "key": "compliance_confidentiality",
+        "label": "Regulatory compliance and confidentiality",
+        "weight": 15,
+        "description": "Protects customer data, does not disclose information to unverified people, does not make promises outside policy, follows the documented procedure and record-keeping (e.g. logging the complaint)."
+      },
+      {
+        "key": "problem_resolution",
+        "label": "Problem resolution",
+        "weight": 5,
+        "description": "Moves the issue to a concrete resolution or next step (e.g. complaint logged with a reference number, realistic timeline)."
+      },
+      {
+        "key": "closing_next_steps",
+        "label": "Closing and next steps",
+        "weight": 5,
+        "description": "Summarises what will happen next, confirms contact details or follow-up, checks if anything else is needed, closes politely."
+      }
+    ]
+  },
+  "classifications": [
+    { "min": 90, "label": "Exceptional", "tone": "green" },
+    { "min": 80, "label": "Proficient", "tone": "green" },
+    { "min": 70, "label": "Competent", "tone": "amber" },
+    { "min": 50, "label": "Needs Improvement", "tone": "orange" },
+    { "min": 0, "label": "Requires Retraining", "tone": "red" }
+  ],
+  "transcriptQuality": {
+    "minTraineeTurns": 3,
+    "minTraineeWords": 25
+  },
+  "retention": {
+    "transcriptDays": 365
+  }
+}

@@ -1,0 +1,58 @@
+# ---- secrets: never commit ----
+.env
+.env.*
+!.env.example
+BOC_VR/build-config.json
+BOC_VR/Assets/Resources/BOCAppConfig.json
+BOC_VR/Assets/Resources/BOCAppConfig.json.meta
+*.pem
+*.key
+
+# ---- local-only data / output ----
+Backups/
+Builds/
+logs/
+*.log
+*.apk
+*.aab
+BOC_Backend/sessions/
+BOC_Backend/data/
+BOC_Backend/tools/results/
+BOC_Backend/tools/fixtures/
+BOC_Backend/*.wav
+Avatars/Downloads/
+*.blend1
+
+# ---- node / next ----
+node_modules/
+.next/
+out/
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+
+# ---- Unity ----
+BOC_VR/[Ll]ibrary/
+BOC_VR/[Tt]emp/
+BOC_VR/[Oo]bj/
+BOC_VR/[Ll]ogs/
+BOC_VR/[Uu]ser[Ss]ettings/
+BOC_VR/[Bb]uild/
+BOC_VR/[Bb]uilds/
+BOC_VR/.vs/
+BOC_VR/*.csproj
+BOC_VR/*.sln
+BOC_VR/*.slnx
+BOC_VR/Assets/_Recovery/
+BOC_VR/Assets/_Recovery.meta
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+sysinfo.txt
+crashlytics-buildid.txt
+
+# ---- OS / editors ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

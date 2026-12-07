@@ -1,0 +1,162 @@
+// BOC VR training & assessment data.
+// Stored in PostgreSQL (DATABASE_URL in .env). No native enums: status fields are strings validated
+// in code (training/constants.js), which keeps the schema portable. The earlier SQLite migrations are
+// archived in prisma/migrations-sqlite.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           String        @id @default(uuid())
+  email        String        @unique
+  name         String
+  role         String        // "admin" | "trainer"
+  passwordHash String
+  active       Boolean       @default(true)
+  createdAt    DateTime      @default(now())
+  lastLoginAt  DateTime?
+  authSessions AuthSession[]
+  createdSessions TrainingSession[] @relation("CreatedBy")
+  reviews      Assessment[]  @relation("ReviewedBy")
+  auditLogs    AuditLog[]
+}
+
+model AuthSession {
+  id        String   @id // sha256 of the cookie token, never the token itself
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+  ip        String?
+  userAgent String?
+
+  @@index([userId])
+}
+
+model Employee {
+  id           String            @id @default(uuid())
+  fullName     String
+  employeeCode String?           @unique
+  branch       String?
+  designation  String?
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+  sessions     TrainingSession[]
+
+  @@index([fullName])
+  @@index([branch])
+}
+
+model TrainingSession {
+  id                    String      @id @default(uuid())
+  employeeId            String
+  employee              Employee    @relation(fields: [employeeId], references: [id])
+  scenarioId            String
+  scenarioTitle         String
+  language              String      // en | si | ta
+  personality           String?
+  status                String      // see training/constants.js STATUSES
+  statusDetail          String?
+  createdById           String?
+  createdBy             User?       @relation("CreatedBy", fields: [createdById], references: [id])
+  createdAt             DateTime    @default(now())
+  updatedAt             DateTime    @updatedAt
+  vrClaimedAt           DateTime?
+  vrDeviceId            String?
+  vrLastSeenAt          DateTime?
+  conversationStartedAt DateTime?
+  endedAt               DateTime?
+  durationSec           Int?
+  completionSource      String?     // unity | trainer | relay
+  completedAt           DateTime?
+  relaySessionIds       Json?       // realtime relay session ids that carried this training session
+  transcript            Json?       // [{index, role, text, at, heard, interrupted, emotion, segment}]
+  transcriptSource      String?     // relay | unity
+  transcriptPurgedAt    DateTime?
+  voiceUsage            Json?
+  evaluationAttempts    Int         @default(0)
+  lastError             String?
+  assessment            Assessment?
+
+  @@index([status])
+  @@index([createdAt])
+  @@index([scenarioId])
+}
+
+model Assessment {
+  id                   String           @id @default(uuid())
+  sessionId            String           @unique // one assessment per training session: duplicate completions cannot create a second one
+  session              TrainingSession  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  status               String           // pending | completed | failed
+  model                String?
+  rubricVersion        String?
+  rubricSnapshot       Json?
+  overallScore         Float?
+  classification       String?
+  summary              String?
+  criteria             Json?            // [{key, label, weight, normalizedWeight, score, rationale, evidence:[{turn, quote}]}]
+  criticalViolations   Json?
+  strengths            Json?
+  improvements         Json?
+  missedOpportunities  Json?
+  alternativeResponses Json?
+  coaching             String?
+  turnFeedback         Json?
+  transcriptQuality    Json?
+  needsHumanReview     Boolean          @default(false)
+  humanReviewReasons   Json?
+  validationNotes      Json?            // evidence the validator removed because it did not match the transcript
+  reviewedById         String?
+  reviewedBy           User?            @relation("ReviewedBy", fields: [reviewedById], references: [id])
+  reviewedAt           DateTime?
+  reviewNotes          String?
+  tokensIn             Int?
+  tokensOut            Int?
+  latencyMs            Int?
+  error                String?
+  createdAt            DateTime         @default(now())
+  updatedAt            DateTime         @updatedAt
+  criterionScores      CriterionScore[]
+}
+
+// Normalized copy of per-criterion scores for analytics queries.
+model CriterionScore {
+  id           String     @id @default(uuid())
+  assessmentId String
+  assessment   Assessment @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+  criterionKey String
+  score        Float
+  weight       Float
+  createdAt    DateTime   @default(now())
+
+  @@index([criterionKey])
+  @@index([assessmentId])
+}
+
+model AuditLog {
+  id         String   @id @default(uuid())
+  at         DateTime @default(now())
+  userId     String?
+  user       User?    @relation(fields: [userId], references: [id])
+  actor      String   // user email, "vr-device", "system"
+  action     String
+  entityType String?
+  entityId   String?
+  details    Json?
+  ip         String?
+
+  @@index([at])
+  @@index([entityType, entityId])
+}
+
+model Setting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+  updatedBy String?
+}
