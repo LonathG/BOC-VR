@@ -41,7 +41,7 @@ The headset token only lets a device fetch its training sessions and talk to the
 
 ## 2. Backend (Render)
 
-`render.yaml` describes the service (Singapore, Starter, health check `/healthz`, auto-deploy off).
+`render.yaml` (repo root) describes the service (Singapore, Starter, health check `/healthz`, auto-deploy off).
 Render → New → Blueprint → pick the repository, then enter the secret values it asks for:
 
 | Variable | Value |
