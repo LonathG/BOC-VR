@@ -62,3 +62,6 @@ BOC_VR/.utmp/
 BOC_VR/Assets/XR/Temp/
 BOC_VR/Assets/XR/Temp.meta
 BOC_VR/Assets/Resources/PerformanceTestRun*
+
+# local hosting values
+hosting-secrets.txt
