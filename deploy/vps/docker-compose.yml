@@ -1,0 +1,40 @@
+# BOC VR training server for a VPS that also hosts other sites. Only 127.0.0.1:3310 is opened;
+# the web server already running on the VPS terminates HTTPS and forwards to it (see README.md).
+name: boc-vr
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: boc_app
+      POSTGRES_DB: boc_training
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set in .env}
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U boc_app -d boc_training"]
+      interval: 5s
+      retries: 20
+    mem_limit: 512m
+  backend:
+    build: ../../BOC_Backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:3310:3000"
+    environment:
+      PORT: "3000"
+      HOST: 0.0.0.0
+      PUBLIC_DEPLOYMENT: "1"
+      COOKIE_SECURE: "1"
+      TRUST_PROXY: "2"
+      SAVE_TRANSCRIPTS: "0"
+      DATABASE_URL: postgresql://boc_app:${DB_PASSWORD}@db:5432/boc_training
+      DASHBOARD_ORIGINS: ${DASHBOARD_ORIGINS:?set in .env}
+      VR_DEVICE_TOKEN: ${VR_DEVICE_TOKEN:?set in .env}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:?set in .env}
+    mem_limit: 1g
+volumes:
+  db:
