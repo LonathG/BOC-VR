@@ -29,7 +29,8 @@ if (process.env.TRUST_PROXY) app.set("trust proxy", Number(process.env.TRUST_PRO
 if (process.env.PUBLIC_DEPLOYMENT === "1") {
     const problems = [];
     if (!process.env.OPENAI_API_KEY) problems.push("OPENAI_API_KEY is not set");
-    if (!process.env.DATABASE_URL || /localhost|127\.0\.0\.1/.test(process.env.DATABASE_URL)) problems.push("DATABASE_URL must point at the hosted database");
+    // DATABASE_ON_SERVER=1: PostgreSQL really does run on this same server (VPS), so a local address is intended.
+    if (!process.env.DATABASE_URL || (process.env.DATABASE_ON_SERVER !== "1" && /localhost|127\.0\.0\.1/.test(process.env.DATABASE_URL))) problems.push("DATABASE_URL must point at the hosted database (or set DATABASE_ON_SERVER=1 if it runs on this server)");
     if ((process.env.VR_DEVICE_TOKEN || "").length < 32) problems.push("VR_DEVICE_TOKEN must be at least 32 characters");
     if (process.env.RELAY_TOKEN && process.env.RELAY_TOKEN.length < 32) problems.push("RELAY_TOKEN must be at least 32 characters (or leave it unset to use VR_DEVICE_TOKEN)");
     if (process.env.COOKIE_SECURE !== "1") problems.push("COOKIE_SECURE must be 1 (HTTPS)");

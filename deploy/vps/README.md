@@ -1,5 +1,18 @@
 # Training server on a VPS (alternative to Render)
 
+## Without Docker (used on the Minds Studio VPS)
+
+Node.js 22+ and PostgreSQL 16+ already on the server; nginx and certbot in front.
+
+- System user `boc-vr` (no login), code in `/opt/boc-vr`, PostgreSQL role `boc_app` owning only `boc_training`.
+- `/etc/boc-vr.env` (root, mode 600): the variables in `.env.example` plus those marked there as needed without Docker.
+- In `/opt/boc-vr/BOC_Backend` as `boc-vr`: `npm ci && npm run build`.
+- `boc-vr.service` -> `/etc/systemd/system/`, then `systemctl enable --now boc-vr`; check `curl http://127.0.0.1:3310/healthz`.
+- nginx site and HTTPS: steps 1, 4, 6 and 7 below.
+- First administrator: `sudo systemd-run --pty --uid=boc-vr -p EnvironmentFile=/etc/boc-vr.env -p WorkingDirectory=/opt/boc-vr/BOC_Backend /usr/bin/node tools/create-admin.js --name "Training Admin" --email you@example.com`
+
+## With Docker
+
 Runs the backend and its PostgreSQL in two containers. They publish only `127.0.0.1:3310`, so the other sites on
 the VPS are untouched; its existing web server adds HTTPS for `vrapi.themindsstudio.com` and forwards to that port.
 
